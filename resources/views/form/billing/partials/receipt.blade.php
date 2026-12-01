@@ -7,9 +7,10 @@
     $clinicEmail = data_get($setting, 'email');
     $clinicAddr  = data_get($setting, 'address');
     $clinicHours = data_get($setting, 'working_hours');
-    $logo        = data_get($setting, 'logo');
-    $logoUrl     = $logo ? (str_starts_with($logo, 'http') ? $logo : asset('storage/' . $logo)) : null;
-
+   $logoData = data_get($setting, 'logo_data');
+$logoUrl  = $logoData
+    ? 'data:' . (data_get($setting, 'logo_mime') ?: 'image/png') . ';base64,' . $logoData
+    : null;
     $typeLabels   = ['service' => 'សេវាកម្ម', 'room' => 'បន្ទប់សម្រាក', 'medicine' => 'ថ្នាំពេទ្យ', 'lab' => 'មន្ទីរពិសោធន៍', 'lab_test' => 'មន្ទីរពិសោធន៍', 'consultation' => 'ពិគ្រោះជំងឺ', 'prescription' => 'ថ្នាំពេទ្យ', 'other' => 'ផ្សេងៗ'];
     $statusLabels = ['paid' => 'បានទូទាត់រួច', 'partial' => 'បង់ខ្លះ', 'unpaid' => 'មិនទាន់បង់', 'cancelled' => 'បានលុបចោល'];
     $methodLabels = ['cash' => 'សាច់ប្រាក់', 'online' => 'Online / KHQR', 'khqr' => 'KHQR'];
